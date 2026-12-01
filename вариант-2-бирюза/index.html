@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRO internet PRO100 - сайты, контент, автоматизация</title>
+<meta name="description" content="Pro internetPRO100: сайты, лендинги, контент и автоматизация рутины - без долгих согласований. Отвечаю в течение суток.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F9F7F4;
+  --bg-mid:#EDF6F5;
+  --ink:#0D4F54;
+  --brand:#1CA39E;
+  --brand-soft:#40E0D0;
+  --coral:#E06D53;
+  --card:#FFFFFF;
+  --muted:#4E6E6E;
+  --head:'Playfair Display',serif;
+  --body:'Manrope',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65}
+
+/* ---------- шапка ---------- */
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.6rem 3rem;max-width:1160px;margin:0 auto;
+}
+.logo{font-family:var(--head);font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--ink)}
+.logo b{color:var(--brand)}
+.logo small{display:block;font-family:var(--body);font-weight:500;font-size:.68rem;letter-spacing:.22em;color:var(--muted);margin-top:.1rem}
+header nav{display:flex;gap:1.8rem}
+header nav a{color:inherit;text-decoration:none;font-size:.95rem;font-weight:500;border-bottom:2px solid transparent;transition:border-color .25s,color .25s}
+header nav a:hover{color:var(--brand);border-bottom-color:var(--brand-soft)}
+@media(max-width:800px){header nav{display:none}header{padding:1.3rem 1.4rem}}
+
+/* ---------- hero ---------- */
+.hero{max-width:1160px;margin:0 auto;padding:5.5rem 3rem 6rem;text-align:center}
+.badge{
+  display:inline-block;background:var(--bg-mid);color:var(--brand);
+  font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:.5em 1.2em;border-radius:60px;margin-bottom:1.6rem;
+}
+.hero h1{
+  font-family:var(--head);font-weight:800;
+  font-size:clamp(2.2rem,5.6vw,4.3rem);line-height:1.08;
+  max-width:900px;margin:0 auto;
+}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero .lead{max-width:620px;margin:1.8rem auto 0;font-size:1.13rem;color:var(--muted)}
+.cta{
+  display:inline-block;margin-top:2.4rem;
+  background:var(--coral);color:#fff;
+  font-weight:700;font-size:1.02rem;text-decoration:none;
+  padding:1.05em 2.6em;border-radius:60px;
+  box-shadow:0 10px 24px rgba(224,109,83,.35);
+  transition:transform .25s,box-shadow .25s,background-color .25s;
+}
+.cta:hover{background:#C94F2F;transform:translateY(-2px);box-shadow:0 14px 30px rgba(224,109,83,.42)}
+.hero .note{margin-top:1.1rem;font-size:.88rem;color:var(--muted)}
+@media(max-width:700px){.hero{padding:3.5rem 1.4rem 4.5rem}}
+
+/* ---------- преимущества ---------- */
+.features{background:var(--bg-mid);padding:6rem 3rem}
+.features .wrap{max-width:1160px;margin:0 auto}
+.features h2{
+  font-family:var(--head);font-weight:800;text-align:center;
+  font-size:clamp(1.8rem,4vw,2.9rem);line-height:1.15;
+}
+.features .sub{text-align:center;max-width:560px;margin:1.1rem auto 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.6rem;margin-top:3.2rem}
+.card{
+  background:var(--card);border-radius:22px;padding:1.9rem 1.7rem;
+  border:1px solid rgba(13,79,84,.08);
+  box-shadow:0 6px 18px rgba(13,79,84,.07);
+  transition:transform .25s,box-shadow .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(13,79,84,.12)}
+.mark{
+  width:46px;height:46px;border-radius:14px;
+  background:var(--bg-mid);color:var(--brand);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1.15rem;margin-bottom:1.1rem;
+}
+.card h3{font-size:1.08rem;font-weight:700;margin-bottom:.45rem}
+.card p{font-size:.95rem;color:var(--muted)}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.features{padding:4.5rem 1.4rem}}
+
+/* ---------- финальный призыв ---------- */
+.closing{max-width:760px;margin:0 auto;padding:6.5rem 3rem;text-align:center}
+.closing h2{font-family:var(--head);font-weight:800;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.12}
+.closing h2 em{font-style:normal;color:var(--coral)}
+.closing p{max-width:520px;margin:1.4rem auto 0;color:var(--muted)}
+.closing .direct{margin-top:1.8rem;font-size:.95rem}
+.closing .direct a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--brand-soft);padding-bottom:.1em}
+.closing .direct a:hover{color:var(--ink)}
+@media(max-width:700px){.closing{padding:4.5rem 1.4rem}}
+
+/* ---------- подвал ---------- */
+footer{
+  background:var(--ink);color:rgba(249,247,244,.75);
+  padding:1.6rem 3rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;
+  font-size:.85rem;
+}
+footer b{color:var(--brand-soft);font-weight:600}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card,.cta{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top">PRO<b>100</b><small>pro internet</small></a>
+  <nav>
+    <a href="#features">Почему я</a>
+    <a href="#closing">Контакт</a>
+  </nav>
+</header>
+
+<!-- hero -->
+<section class="hero" id="top">
+  <div class="badge">сайты &middot; контент &middot; автоматизация</div>
+  <h1>Сайт, контент и автоматизация - <em>без рутины</em> и долгих согласований</h1>
+  <p class="lead">Заявки сами падают в таблицу, посты выходят по плану, сайт работает на вас. Я беру цифровую рутину на себя - вы занимаетесь настоящей работой.</p>
+  <a class="cta" href="https://t.me/prointernetpro100" target="_blank" rel="noopener">Обсудить задачу</a>
+  <div class="note">отвечаю в течение суток - с планом, а не с «посмотрим»</div>
+</section>
+
+<!-- преимущества -->
+<section class="features" id="features">
+  <div class="wrap">
+    <h2>Почему со мной спокойно</h2>
+    <p class="sub">Шесть простых правил, по которым я работаю с каждым заказом.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="mark">01</div>
+        <h3>Отвечаю за сутки</h3>
+        <p>Ваше сообщение не зависает без ответа. Пишу по делу и сразу по существу задачи.</p>
+      </div>
+      <div class="card">
+        <div class="mark">02</div>
+        <h3>План и цена до старта</h3>
+        <p>Структура, сроки и стоимость фиксируем до начала работ - без сюрпризов в конце.</p>
+      </div>
+      <div class="card">
+        <div class="mark">03</div>
+        <h3>Промежуточные показы</h3>
+        <p>Вы видите сайт и тексты в процессе. Правки на этапе - это норма, а не проблема.</p>
+      </div>
+      <div class="card">
+        <div class="mark">04</div>
+        <h3>Заявки не теряются</h3>
+        <p>Формы на сайте, таблицы, автоматические письма клиентам - всё настроено и проверено.</p>
+      </div>
+      <div class="card">
+        <div class="mark">05</div>
+        <h3>Инструкции после сдачи</h3>
+        <p>Получаете не просто готовый результат, но и понятные шаги - что нажимать дальше.</p>
+      </div>
+      <div class="card">
+        <div class="mark">06</div>
+        <h3>На связи после запуска</h3>
+        <p>Не исчезаю после оплаты. Поддержка и доработки - часть работы, а не одолжение.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- финальный призыв -->
+<section class="closing" id="closing">
+  <h2>Вечера скажут <em>спасибо</em></h2>
+  <p>Опишите задачу - сайт, лендинг, контент-план или автоматизация. Отвечу в течение суток с планом и сроками.</p>
+  <a class="cta" href="https://t.me/prointernetpro100" target="_blank" rel="noopener">Написать в Telegram</a>
+  <div class="direct">
+    <a href="mailto:hello@prointernetpro100.ru">hello@prointernetpro100.ru</a>
+  </div>
+</section>
+
+<footer>
+  <span>&copy; 2026 pro internetpro100</span>
+  <span><b>сайты</b> &middot; <b>контент</b> &middot; <b>автоматизация</b></span>
+</footer>
+
+</body>
+</html>

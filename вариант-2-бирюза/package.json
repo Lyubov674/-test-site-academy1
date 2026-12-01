@@ -1,0 +1,9 @@
+{
+  "name": "pro-internet-pro100-v2-biryuza",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PRO internet PRO100 - версия 2 в палитре салона: hero, карточки выгод, финальный призыв",
+  "scripts": {
+    "dev": "node server.js"
+  }
+}
