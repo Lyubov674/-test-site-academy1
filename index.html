@@ -3,567 +3,344 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pro internetPRO100 - сайты, лендинги, контент, автоматизация</title>
-<meta name="description" content="Создаю сайты, лендинги, контент-планы и автоматизацию рутины для клиентов и работодателей.">
+<title>PRO100 - сайты, контент, автоматизация</title>
+<meta name="description" content="Pro internetPRO100: сайты, лендинги, контент-планы и автоматизация рутины под ключ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eaeae7;
-  --ink:#0a0a0a;
-  --yellow:#e9d944;
-  --btn:#111111;
-  --line:#d8d8d8;
-  --grey:#6b6b66;
+  --blue:#033399;
+  --blue-deep:#022470;
+  --cream:#F4F0E4;
+  --tint:#E5ECFF;
+  --orange:#FF8E4D;
+  --black:#060606;
+  --disp:'Unbounded',sans-serif;
+  --body:'Inter',sans-serif;
   --mono:'JetBrains Mono',monospace;
-  --disp:'Manrope',sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--ink);
-  font-family:var(--disp);
-  font-weight:400;
-  opacity:0;
-  animation:fadein .5s ease forwards;
-}
-@keyframes fadein{to{opacity:1}}
+body{font-family:var(--body);background:var(--blue);color:var(--cream);overflow-x:hidden}
 
-/* ---------- фоновая сетка из пунктирных вертикалей ---------- */
-.grid-guides{
-  position:fixed;inset:0 0 0 60px;
-  pointer-events:none;z-index:0;
-  display:flex;
-}
-.grid-guides i{
-  flex:1;border-left:1px dashed var(--line);
-}
-.grid-guides i:first-child{border-left:none}
+/* ---------- типографика ---------- */
+.display{font-family:var(--disp);text-transform:uppercase;line-height:.9;letter-spacing:-.015em}
+.meta{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em}
 
-/* ---------- левая боковая панель с повёрнутым логотипом ---------- */
-.side{
-  position:fixed;left:0;top:0;bottom:0;width:60px;
-  background:#fff;border-right:1px solid var(--line);
-  z-index:50;
-}
-.side .logo-rot{
-  position:absolute;top:24px;left:24px;
-  transform:rotate(-90deg);transform-origin:0 0;
-  white-space:nowrap;
-  font-family:var(--mono);font-size:.8rem;letter-spacing:.18em;
-  text-transform:uppercase;font-weight:500;
-}
-.side .side-dot{
-  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
-  width:10px;height:10px;background:var(--yellow);border:1px solid var(--ink);
-}
+/* ---------- появление при прокрутке ---------- */
+.reveal{opacity:0;transform:translateY(60px) scale(.98);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
 
-/* ---------- навигация ---------- */
-nav{
-  position:absolute;top:0;left:60px;right:0;
+/* ---------- шапка ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
   display:flex;justify-content:space-between;align-items:center;
-  padding:1.4rem 3rem;
-  transition:background-color .3s ease, top .3s ease, padding .3s ease;
-  z-index:40;
+  padding:1.6rem 3rem;mix-blend-mode:difference;color:#fff;
 }
-nav.fixed{
-  position:fixed;
-  background:var(--ink);
-  padding:.9rem 3rem;
+header .mark{font-family:var(--disp);font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;color:#fff}
+header nav{display:flex;gap:2.2rem}
+header nav a{
+  color:#fff;text-decoration:none;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+  border-bottom:1px solid transparent;transition:border-color .25s;
 }
-nav.fixed a{color:var(--bg)}
-nav.hidden{top:-80px}
-nav .brand{font-family:var(--mono);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
-nav ul{display:flex;gap:2rem;list-style:none}
-nav a{
-  color:var(--ink);text-decoration:none;
-  font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;
-  text-decoration-line:underline;text-decoration-thickness:2px;text-decoration-color:transparent;
-  text-underline-offset:4px;
-  transition:color .25s ease-in-out, text-decoration-color .25s ease-in-out;
-}
-nav a:hover{text-decoration-color:currentColor}
-
-/* ---------- общие блоки ---------- */
-main{position:relative;z-index:1;margin-left:60px}
-.wrap{max-width:1350px;margin:0 auto;padding:0 3rem}
-section{padding:5em 0}
-.meta{
-  font-family:var(--mono);font-size:.8rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--grey);
-}
-.sec-head{margin-bottom:3rem}
-.sec-head h2{
-  font-weight:200;font-size:clamp(2rem,4vw,3.2rem);
-  line-height:.95;letter-spacing:-.01em;
-  display:inline-block;position:relative;
-}
-.sec-head h2::after{
-  content:"";position:absolute;left:0;bottom:-.35em;
-  width:1.5rem;height:.225rem;background:var(--yellow);
-}
-.sec-head .meta{display:block;margin-bottom:1rem}
+header nav a:hover{border-bottom-color:#fff}
+@media(max-width:800px){header nav{display:none}}
 
 /* ---------- hero ---------- */
-.hero{padding-top:9em}
-.hero .kicker{
-  display:inline-block;background:var(--yellow);
-  padding:.2em .5em;margin-bottom:2rem;
-  font-family:var(--mono);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+.hero{
+  min-height:100vh;background:var(--black);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;position:relative;overflow:hidden;padding:6rem 2rem 4rem;
 }
+.hero .top-word{font-family:var(--disp);font-weight:300;text-transform:uppercase;font-size:clamp(1rem,2.5vw,1.6rem);letter-spacing:.4em;color:var(--tint)}
 .hero h1{
-  max-width:820px;
-  font-weight:200;
-  font-size:clamp(2.6rem,7vw,6.2rem);
-  line-height:.95;letter-spacing:-.02em;
+  font-family:var(--disp);font-weight:900;text-transform:uppercase;
+  font-size:clamp(4.5rem,17vw,15rem);line-height:.85;letter-spacing:-.02em;
+  margin:.1em 0;position:relative;color:var(--cream);
+  animation:heroIn 1.1s cubic-bezier(.22,1,.36,1) both;
 }
-.hero h1 b{font-weight:500;white-space:nowrap;box-shadow:inset 0 -.28em 0 var(--yellow)}
+@keyframes heroIn{from{opacity:0;transform:translateY(80px) scale(.94);letter-spacing:.08em}to{opacity:1;transform:none;letter-spacing:-.02em}}
+.hero h1 .pct{color:var(--orange);position:relative;display:inline-block}
+.scribble{position:absolute;inset:-14% -18%;width:136%;height:128%;pointer-events:none}
+.scribble path{fill:none;stroke:var(--orange);stroke-width:5;stroke-linecap:round}
+.scribble path.draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.6s ease .7s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
 .hero .sub{
-  max-width:640px;margin-top:2.5rem;
-  font-family:var(--mono);font-weight:300;
-  font-size:.95rem;line-height:1.6;color:#3c3c38;
+  max-width:620px;margin-top:2.2rem;font-size:1.05rem;line-height:1.6;color:#cfcabd;
+  animation:heroIn 1.1s cubic-bezier(.22,1,.36,1) .25s both;
 }
-.hero .cta-row{margin-top:3rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
-.btn{
-  display:inline-block;background:var(--btn);color:#fff;
-  padding:.85em 1em .7em;
-  font-family:var(--mono);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;
+.hero .cta{margin-top:2.8rem;animation:heroIn 1.1s cubic-bezier(.22,1,.36,1) .4s both}
+.pill{
+  display:inline-block;background:var(--cream);color:var(--black);
+  border-radius:50px;padding:1.05em 2.4em;
+  font-family:var(--disp);font-weight:500;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;
   text-decoration:none;border:none;cursor:pointer;
-  transition:background-color .2s ease-in-out;
+  transition:background-color .25s,transform .25s;
 }
-.btn:hover{background:#000;outline:2px solid var(--yellow);outline-offset:2px}
-.link-u{
-  color:var(--ink);font-family:var(--mono);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;
-  text-decoration-line:underline;text-decoration-thickness:2px;text-decoration-color:var(--yellow);
-  text-underline-offset:4px;
-  transition:text-decoration-color .25s ease-in-out;
-}
-.link-u:hover{text-decoration-color:var(--ink)}
-.hero .statbar{
-  margin-top:5rem;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
-  display:flex;flex-wrap:wrap;
-}
-.hero .statbar div{
-  flex:1;min-width:180px;padding:1.2rem 1.5rem;
-  border-right:1px dashed var(--line);
-}
-.hero .statbar div:last-child{border-right:none}
-.hero .statbar .num{font-weight:200;font-size:2.2rem;line-height:1}
-.hero .statbar .lbl{margin-top:.4rem}
+.pill:hover{background:var(--orange);transform:translateY(-2px)}
+.hero .arrow-hand{position:absolute;bottom:8%;right:8%;width:180px;opacity:.9}
+.hero .arrow-hand path{fill:none;stroke:var(--cream);stroke-width:3;stroke-linecap:round}
+.hero .arrow-hand .draw{stroke-dasharray:500;stroke-dashoffset:500;animation:draw 1.4s ease 1.2s forwards}
 
-/* ---------- услуги: трёхколоночная сетка ---------- */
-.services{display:flex;gap:3rem;flex-wrap:wrap}
-.svc{
-  flex:1 1 30%;min-width:260px;
-  border-top:2px solid var(--ink);
-  padding-top:1.2rem;
+/* ---------- бегущая строка ---------- */
+.marquee{
+  background:var(--blue);border-top:1px solid rgba(244,240,228,.25);border-bottom:1px solid rgba(244,240,228,.25);
+  overflow:hidden;padding:1.4rem 0;white-space:nowrap;
 }
-.svc .num{font-family:var(--mono);font-size:.8rem;color:var(--grey)}
-.svc h3{font-weight:300;font-size:1.5rem;margin:.8rem 0 1rem;line-height:1.1}
-.svc p{font-size:.95rem;line-height:1.5;color:#3c3c38}
-.svc ul{list-style:none;margin-top:1.2rem}
-.svc li{
-  font-family:var(--mono);font-size:.8rem;
-  padding:.5rem 0;border-bottom:1px dashed var(--line);
+.marquee .strip{display:inline-flex;animation:slide 32s linear infinite}
+.marquee .strip span{
+  font-family:var(--disp);font-weight:500;text-transform:uppercase;
+  font-size:clamp(1.1rem,2.6vw,1.9rem);letter-spacing:.04em;color:var(--cream);
+  padding-right:2.5rem;
 }
-.svc li::before{content:"-> ";color:var(--ink)}
-.svc:hover .num{color:var(--ink)}
-.svc:hover{border-top-color:var(--yellow)}
+.marquee .strip i{color:var(--orange);font-style:normal;padding-right:2.5rem;font-size:clamp(1.1rem,2.6vw,1.9rem)}
+@keyframes slide{to{transform:translateX(-33.3333%)}}
+@media(prefers-reduced-motion:reduce){
+  .marquee .strip{animation:none}
+  .hero h1,.hero .sub,.hero .cta{animation:none}
+  .scribble path.draw,.hero .arrow-hand .draw{animation:none;stroke-dashoffset:0}
+  .reveal{opacity:1;transform:none;transition:none}
+}
 
-/* ---------- работы: асимметричная сетка ---------- */
-.works{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem}
-.work{position:relative}
-.work figure{position:relative;overflow:hidden;border:1px solid var(--ink)}
-.work svg{display:block;width:100%;height:auto;transition:transform .4s ease}
-.work:hover svg{transform:scale(1.04)}
-.work figcaption{
-  margin-top:-1.05em;position:relative;
-  font-family:var(--mono);font-size:.7272rem;letter-spacing:.1em;text-transform:uppercase;
+/* ---------- манифест ---------- */
+.manifest{padding:9rem 3rem 8rem;position:relative}
+.manifest p.big{
+  font-family:var(--disp);font-weight:300;
+  font-size:clamp(1.6rem,4.2vw,3.4rem);line-height:1.15;text-transform:uppercase;
+  max-width:1100px;
 }
-.work figcaption b{font-weight:500}
-.work figcaption span{color:var(--grey)}
-.w-big{grid-column:span 7}
-.w-small{grid-column:span 5}
-.w-mid{grid-column:span 5}
-.w-mid2{grid-column:span 7}
+.manifest p.big b{font-weight:700;color:var(--orange)}
+.manifest .hand-arrow{position:absolute;width:150px;right:6%;bottom:12%}
+.manifest .hand-arrow path{fill:none;stroke:var(--tint);stroke-width:3;stroke-linecap:round}
 
-/* ---------- процесс: липкие номера ---------- */
-.process{border-top:1px solid var(--ink)}
-.step{
-  display:grid;grid-template-columns:180px 1fr;gap:3rem;
-  padding:2.5rem 0;border-bottom:1px dashed var(--line);
+/* ---------- услуги ---------- */
+.services{padding:2rem 3rem 8rem}
+.services .row{
+  display:grid;grid-template-columns:minmax(180px,1fr) 3fr;gap:3rem;
+  padding:3rem 0;border-top:1px solid rgba(244,240,228,.35);
 }
-.step .sticky-num{
-  position:sticky;top:110px;align-self:start;
-  font-weight:200;font-size:3.5rem;line-height:1;
+.services .row:last-child{border-bottom:1px solid rgba(244,240,228,.35)}
+.services .label{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tint);padding-top:.6rem}
+.services h3{
+  font-family:var(--disp);font-weight:500;text-transform:uppercase;
+  font-size:clamp(1.5rem,3.6vw,2.8rem);line-height:1;margin-bottom:1.2rem;
+  transition:color .25s;
 }
-.step h3{font-weight:300;font-size:1.4rem;margin-bottom:.8rem}
-.step p{max-width:560px;font-size:.95rem;line-height:1.55;color:#3c3c38}
+.services .row:hover h3{color:var(--orange)}
+.services p{max-width:640px;font-size:1.02rem;line-height:1.65;color:#d9d4c5}
+.services .tags{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.6rem}
+.services .tags span{
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;
+  border:1px solid rgba(244,240,228,.45);border-radius:50px;padding:.45em 1.1em;
+}
+@media(max-width:800px){.services .row{grid-template-columns:1fr;gap:1rem}}
+
+/* ---------- кинетический оранжевый блок ---------- */
+.kinetic{
+  background:var(--orange);color:var(--black);
+  padding:8rem 3rem;text-align:center;overflow:hidden;
+}
+.kinetic .word{
+  font-family:var(--disp);font-weight:900;text-transform:uppercase;
+  font-size:clamp(3rem,11vw,9.5rem);line-height:.92;display:block;
+  transform:translateX(-8%);opacity:0;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .9s;
+}
+.kinetic .word:nth-child(2){transform:translateX(8%);transition-delay:.12s}
+.kinetic .word:nth-child(3){transform:translateX(-4%);transition-delay:.24s}
+.kinetic.in .word{transform:none;opacity:1}
+.kinetic .meta{margin-top:2.5rem;color:#5c2e10}
+
+/* ---------- процесс ---------- */
+.process{background:var(--cream);color:var(--blue);padding:8rem 3rem}
+.process .head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:4rem}
+.process h2{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(2rem,5vw,4rem);line-height:.95}
+.process .step{
+  display:grid;grid-template-columns:130px 1fr;gap:2.5rem;
+  padding:2.6rem 0;border-top:2px solid var(--blue);
+}
+.process .step:last-child{border-bottom:2px solid var(--blue)}
+.process .num{font-family:var(--disp);font-weight:900;font-size:2.6rem;line-height:1;color:var(--orange)}
+.process h3{font-family:var(--disp);font-weight:500;text-transform:uppercase;font-size:1.25rem;margin-bottom:.7rem}
+.process p{max-width:600px;font-size:1rem;line-height:1.6;color:#1e2f66}
+@media(max-width:700px){.process .step{grid-template-columns:1fr;gap:.8rem}}
 
 /* ---------- обо мне ---------- */
-.about-grid{display:grid;grid-template-columns:5fr 7fr;gap:3rem;align-items:start}
-.about-card{
-  background:var(--yellow);border:1px solid var(--ink);
-  padding:2.5rem 2rem;min-height:340px;
-  display:flex;flex-direction:column;justify-content:space-between;
-}
-.about-card .big{font-weight:200;font-size:clamp(2.4rem,4vw,3.6rem);line-height:.95}
-.about-card .mono{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
-.about-text h2{font-weight:200;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.05;margin-bottom:1.5rem}
-.about-text p{font-size:1rem;line-height:1.6;color:#3c3c38;max-width:560px}
-.about-facts{margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
-.about-facts div{border-top:1px solid var(--ink);padding-top:.7rem}
-.about-facts .meta{color:var(--ink)}
+.about{padding:8rem 3rem;display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:start}
+.about h2{font-family:var(--disp);font-weight:300;text-transform:uppercase;font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.05}
+.about h2 b{font-weight:900;color:var(--orange)}
+.about p{margin-top:1.6rem;font-size:1.05rem;line-height:1.7;color:#d9d4c5;max-width:560px}
+.about .facts{margin-top:2.6rem;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2.5rem}
+.about .facts div{border-top:1px solid rgba(244,240,228,.4);padding-top:.8rem}
+.about .facts .meta{color:var(--tint);margin-bottom:.3rem}
+@media(max-width:900px){.about{grid-template-columns:1fr}}
 
 /* ---------- контакт ---------- */
-.contact{background:#fff;border-top:1px solid var(--ink)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
-.contact h2{font-weight:200;font-size:clamp(2rem,4vw,3.2rem);line-height:.95}
-.contact .sub{margin-top:1.5rem;font-family:var(--mono);font-size:.9rem;line-height:1.6;color:#3c3c38;max-width:420px}
-.contact .direct{margin-top:2.5rem}
+.contact{background:var(--black);padding:8rem 3rem 7rem;text-align:center}
+.contact h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,7vw,6rem);line-height:.92}
+.contact h2 em{font-style:normal;color:var(--orange)}
+.contact .sub{margin:2rem auto 0;max-width:520px;font-size:1.05rem;line-height:1.6;color:#cfcabd}
+.contact .cta{margin-top:2.6rem}
+.contact .direct{margin-top:3rem;display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap}
 .contact .direct a{
-  display:block;color:var(--ink);text-decoration:none;
-  font-family:var(--mono);font-size:1rem;
-  padding:.8rem 0;border-bottom:1px dashed var(--line);
-  text-decoration-line:underline;text-decoration-thickness:2px;text-decoration-color:transparent;
-  text-underline-offset:4px;transition:text-decoration-color .25s ease-in-out;
+  color:var(--cream);font-family:var(--mono);font-size:.9rem;text-decoration:none;
+  border-bottom:1px solid var(--orange);padding-bottom:.2em;
+  transition:color .25s;
 }
-.contact .direct a:hover{text-decoration-color:var(--yellow)}
-form .field{margin-bottom:1.8rem}
-form label{
-  display:block;font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;
-  text-transform:uppercase;margin-bottom:.5rem;
-}
-form input,form textarea{
-  width:100%;background:transparent;border:none;
-  border-bottom:1px solid var(--ink);
-  font-family:var(--disp);font-size:1.1rem;font-weight:300;
-  padding:.4em 0;color:var(--ink);
-  outline:none;resize:none;
-  transition:border-color .2s ease-in-out;
-}
-form input:focus,form textarea:focus{border-bottom:2px solid var(--yellow)}
-form ::placeholder{color:#a9a9a2}
-form button{margin-top:1rem}
+.contact .direct a:hover{color:var(--orange)}
 
 /* ---------- подвал ---------- */
 footer{
-  background:var(--ink);color:var(--bg);
-  margin-left:60px;position:relative;z-index:1;
+  background:var(--black);border-top:1px solid rgba(244,240,228,.2);
+  padding:1.6rem 3rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;
 }
-footer .foot-wrap{max-width:1350px;margin:0 auto;padding:4rem 3rem 2.5rem}
-footer .foot-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem}
-footer .foot-logo{font-weight:200;font-size:clamp(2.2rem,5vw,4.5rem);line-height:.95}
-footer .foot-logo b{font-weight:500;color:var(--yellow)}
-footer .meta{color:#8b8b85}
-footer .foot-bottom{
-  margin-top:3rem;padding-top:1.5rem;border-top:1px dashed #3a3a37;
-  display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
-}
-footer a{color:var(--bg);text-decoration:none}
-footer a:hover{color:var(--yellow)}
-
-/* ---------- мобильная версия ---------- */
-@media (max-width:900px){
-  .side{display:none}
-  main,footer{margin-left:0}
-  .grid-guides{left:0}
-  nav,nav.fixed{left:0;padding-left:1.5rem;padding-right:1.5rem}
-  nav ul{display:none}
-  .wrap{padding:0 1.5rem}
-  section{padding:3.5em 0}
-  .hero{padding-top:7em}
-  .w-big,.w-small,.w-mid,.w-mid2{grid-column:span 12}
-  .step{grid-template-columns:1fr;gap:1rem}
-  .step .sticky-num{position:static;font-size:2.5rem}
-  .about-grid,.contact-grid{grid-template-columns:1fr}
-  .about-facts{grid-template-columns:1fr}
-}
+footer .meta{color:#8a8678}
 </style>
 </head>
 <body>
 
-<div class="grid-guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header>
+  <a class="mark" href="#top">PRO100</a>
+  <nav>
+    <a href="#services">Услуги</a>
+    <a href="#kinetic">Подход</a>
+    <a href="#process">Процесс</a>
+    <a href="#contact">Контакт</a>
+  </nav>
+</header>
 
-<aside class="side">
-  <div class="logo-rot">pro internetpro100</div>
-  <div class="side-dot"></div>
-</aside>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="top-word">pro internet</div>
+  <h1>PRO<span class="pct">100
+    <svg class="scribble" viewBox="0 0 300 200" aria-hidden="true">
+      <path class="draw" d="M28 96 C40 40, 130 18, 205 30 C275 42, 292 90, 262 132 C232 174, 120 188, 62 160 C18 138, 16 112, 44 84"/>
+    </svg>
+  </span></h1>
+  <p class="sub">Сайты, лендинги, контент-планы и автоматизация. Беру рутину на себя - вы занимаетесь делом.</p>
+  <div class="cta"><a class="pill" href="#contact">Записаться на консультацию</a></div>
+  <svg class="arrow-hand" viewBox="0 0 180 120" aria-hidden="true">
+    <path class="draw" d="M8 14 C60 6, 130 18, 150 62 C160 84, 150 100, 128 104 M128 104 L142 88 M128 104 L112 92"/>
+  </svg>
+</section>
 
-<nav id="nav">
-  <div class="brand">pro internetpro100</div>
-  <ul>
-    <li><a href="#services">Услуги</a></li>
-    <li><a href="#works">Направления</a></li>
-    <li><a href="#process">Процесс</a></li>
-    <li><a href="#about">Кто я</a></li>
-    <li><a href="#contact">Контакт</a></li>
-  </ul>
-</nav>
+<!-- БЕГУЩАЯ СТРОКА -->
+<div class="marquee" aria-hidden="true">
+  <div class="strip">
+    <span>Сайты</span><i>*</i><span>Лендинги</span><i>*</i><span>Контент-планы</span><i>*</i><span>Тексты</span><i>*</i><span>Партнёрки</span><i>*</i><span>Автоматизация</span><i>*</i>
+    <span>Сайты</span><i>*</i><span>Лендинги</span><i>*</i><span>Контент-планы</span><i>*</i><span>Тексты</span><i>*</i><span>Партнёрки</span><i>*</i><span>Автоматизация</span><i>*</i>
+    <span>Сайты</span><i>*</i><span>Лендинги</span><i>*</i><span>Контент-планы</span><i>*</i><span>Тексты</span><i>*</i><span>Партнёрки</span><i>*</i><span>Автоматизация</span><i>*</i>
+  </div>
+</div>
 
-<main>
+<!-- МАНИФЕСТ -->
+<section class="manifest">
+  <p class="big reveal">У вас есть бизнес, а рутина съедает день. Я забираю рутину - <b>и возвращаю время.</b></p>
+  <svg class="hand-arrow" viewBox="0 0 150 100" aria-hidden="true">
+    <path d="M12 88 C50 96, 100 84, 118 52 C128 34, 122 18, 104 14 M104 14 L120 22 M104 14 L110 30"/>
+  </svg>
+</section>
 
-  <!-- HERO -->
-  <section class="hero wrap" id="top">
-    <span class="kicker">сайты &middot; лендинги &middot; контент &middot; автоматизация</span>
-    <h1>Убираю рутину из интернета. Оставляю <b>результат</b>.</h1>
-    <p class="sub">Проект &laquo;Pro internetPRO100&raquo;: создаю сайты, лендинги и сайты-визитки, веду контент-планы и тексты, настраиваю партнёрские программы и автоматизацию всей рутины - для клиентов и работодателей.</p>
-    <div class="cta-row">
-      <a class="btn" href="#contact">Записаться на консультацию</a>
-      <a class="link-u" href="#services">Смотреть услуги</a>
-    </div>
-    <div class="statbar">
-      <div><div class="num">4</div><div class="lbl meta">направления работы</div></div>
-      <div><div class="num">100%</div><div class="lbl meta">вникание в задачу</div></div>
-      <div><div class="num">1</div><div class="lbl meta">ответственный человек - я</div></div>
-      <div><div class="num">24ч</div><div class="lbl meta">ответ на сообщение</div></div>
-    </div>
-  </section>
-
-  <!-- УСЛУГИ -->
-  <section class="wrap" id="services">
-    <div class="sec-head">
-      <span class="meta">что я делаю</span>
-      <h2>Услуги</h2>
-    </div>
-    <div class="services">
-      <div class="svc">
-        <div class="num">01</div>
-        <h3>Сайты и лендинги</h3>
-        <p>Сайты-визитки, лендинги под запуск, посадочные страницы для рекламы. Быстро, аккуратно, с формой заявки.</p>
-        <ul>
-          <li>лендинг под продукт</li>
-          <li>сайт-визитка</li>
-          <li>страница для рекламы</li>
-        </ul>
-      </div>
-      <div class="svc">
-        <div class="num">02</div>
-        <h3>Контент-планы и тексты</h3>
-        <p>Регулярный контент без головной боли: планы публикаций, продающие и экспертные тексты для сайта и соцсетей.</p>
-        <ul>
-          <li>контент-план на месяц</li>
-          <li>тексты для сайта</li>
-          <li>посты и статьи</li>
-        </ul>
-      </div>
-      <div class="svc">
-        <div class="num">03</div>
-        <h3>Партнёрки и автоматизация</h3>
-        <p>Партнёрские программы, автоворонки и подключение сервисов, которые берут рутину на себя.</p>
-        <ul>
-          <li>партнёрская программа</li>
-          <li>автоматизация заявок</li>
-          <li>подключение сервисов</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- НАПРАВЛЕНИЯ / РАБОТЫ -->
-  <section class="wrap" id="works">
-    <div class="sec-head">
-      <span class="meta">из чего собирается результат</span>
-      <h2>Направления</h2>
-    </div>
-    <div class="works">
-      <div class="work w-big">
-        <figure>
-          <svg viewBox="0 0 1000 610" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Лендинги">
-            <rect width="1000" height="610" fill="#0a0a0a"/>
-            <rect x="60" y="60" width="880" height="490" fill="none" stroke="#e9d944" stroke-width="2" stroke-dasharray="10 8"/>
-            <rect x="100" y="110" width="420" height="60" fill="#e9d944"/>
-            <rect x="100" y="200" width="300" height="24" fill="#eaeae7" opacity=".85"/>
-            <rect x="100" y="240" width="360" height="24" fill="#eaeae7" opacity=".6"/>
-            <rect x="100" y="280" width="250" height="24" fill="#eaeae7" opacity=".4"/>
-            <rect x="100" y="360" width="180" height="54" fill="#e9d944"/>
-            <circle cx="760" cy="330" r="150" fill="none" stroke="#e9d944" stroke-width="2"/>
-            <circle cx="760" cy="330" r="100" fill="#e9d944"/>
-            <text x="760" y="345" text-anchor="middle" font-family="monospace" font-size="40" fill="#0a0a0a">LP</text>
-          </svg>
-          <figcaption><b>Лендинги</b> <span>/ страница, которая продаёт</span></figcaption>
-        </figure>
-      </div>
-      <div class="work w-small">
-        <figure>
-          <svg viewBox="0 0 1000 610" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Контент">
-            <rect width="1000" height="610" fill="#e9d944"/>
-            <g stroke="#0a0a0a" stroke-width="2">
-              <line x1="0" y1="122" x2="1000" y2="122" stroke-dasharray="6 6"/>
-              <line x1="0" y1="244" x2="1000" y2="244" stroke-dasharray="6 6"/>
-              <line x1="0" y1="366" x2="1000" y2="366" stroke-dasharray="6 6"/>
-              <line x1="0" y1="488" x2="1000" y2="488" stroke-dasharray="6 6"/>
-            </g>
-            <text x="60" y="90" font-family="monospace" font-size="52" fill="#0a0a0a">ТЕКСТЫ</text>
-            <text x="60" y="214" font-family="monospace" font-size="52" fill="#0a0a0a">ПЛАНЫ</text>
-            <text x="60" y="336" font-family="monospace" font-size="52" fill="#0a0a0a">СТАТЬИ</text>
-            <text x="60" y="458" font-family="monospace" font-size="52" fill="#0a0a0a">ПОСТЫ</text>
-            <text x="60" y="580" font-family="monospace" font-size="52" fill="#0a0a0a">ИДЕИ &rarr;</text>
-          </svg>
-          <figcaption><b>Контент</b> <span>/ план и тексты под ключ</span></figcaption>
-        </figure>
-      </div>
-      <div class="work w-mid">
-        <figure>
-          <svg viewBox="0 0 1000 610" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Автоматизация">
-            <rect width="1000" height="610" fill="#eaeae7"/>
-            <circle cx="500" cy="305" r="200" fill="#0a0a0a"/>
-            <circle cx="500" cy="305" r="200" fill="none" stroke="#e9d944" stroke-width="6" stroke-dasharray="40 24"/>
-            <text x="500" y="290" text-anchor="middle" font-family="monospace" font-size="44" fill="#eaeae7">AUTO</text>
-            <text x="500" y="345" text-anchor="middle" font-family="monospace" font-size="44" fill="#e9d944">РУТИНА</text>
-            <text x="500" y="390" text-anchor="middle" font-family="monospace" font-size="30" fill="#eaeae7">= 0</text>
-          </svg>
-          <figcaption><b>Автоматизация</b> <span>/ рутина работает сама</span></figcaption>
-        </figure>
-      </div>
-      <div class="work w-mid2">
-        <figure>
-          <svg viewBox="0 0 1000 610" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Партнёрские программы">
-            <rect width="1000" height="610" fill="#0a0a0a"/>
-            <text x="70" y="270" font-family="monospace" font-size="170" font-weight="bold" fill="#e9d944">100%</text>
-            <text x="70" y="350" font-family="monospace" font-size="44" fill="#eaeae7">партнёрские программы</text>
-            <rect x="70" y="400" width="860" height="10" fill="#e9d944"/>
-            <rect x="70" y="430" width="640" height="10" fill="#eaeae7" opacity=".5"/>
-            <rect x="70" y="460" width="420" height="10" fill="#eaeae7" opacity=".3"/>
-          </svg>
-          <figcaption><b>Партнёрские программы</b> <span>/ доход из готовых инструментов</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ПРОЦЕСС -->
-  <section class="wrap process" id="process">
-    <div class="sec-head">
-      <span class="meta">как строится работа</span>
-      <h2>Процесс</h2>
-    </div>
-    <div class="step">
-      <div class="sticky-num">01</div>
-      <div>
-        <h3>Разговор и задача</h3>
-        <p>Обсуждаем цель: что должно получиться, для кого и зачем. Фиксирую задачу своими словами, чтобы мы говорили об одном и том же.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="sticky-num">02</div>
-      <div>
-        <h3>План и сроки</h3>
-        <p>Предлагаю структуру и порядок работ. Вы видите, что будет сделано и когда, до старта работ.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="sticky-num">03</div>
-      <div>
-        <h3>Работа и показы</h3>
-        <p>Делаю и показываю промежуточные результаты. Правки в процессе - это нормально, они уже заложены.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="sticky-num">04</div>
-      <div>
-        <h3>Сдача и поддержка</h3>
-        <p>Передаю готовый результат с простыми инструкциями. Остаюсь на связи по вопросам после сдачи.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- КТО Я -->
-  <section class="wrap" id="about">
-    <div class="sec-head">
-      <span class="meta">знакомство</span>
-      <h2>Кто я</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-card">
-        <div class="big">Любовь<br>к своему делу<br>+ интернет<br>= PRO100</div>
-        <div class="mono">pro internetpro100</div>
-      </div>
-      <div class="about-text">
-        <h2>Меня зовут Любовь. Я делаю интернет-проекты под ключ.</h2>
-        <p>Прохожу обучение на курсе «Вайб-сайты» и развиваю проект «Pro internetPRO100». Помогаю клиентам и работодателям автоматизировать рутину: от первого сайта до контента и партнёрских программ.</p>
-        <p>Работаю в формате фриланса и собственных проектов. Подхожу ответственно: если взялась - довожу до результата.</p>
-        <div class="about-facts">
-          <div><span class="meta">формат</span><p>фриланс, проекты</p></div>
-          <div><span class="meta">специализация</span><p>сайты, контент, автоматизация</p></div>
-          <div><span class="meta">обучение</span><p>курс «Вайб-сайты»</p></div>
-          <div><span class="meta">ответ</span><p>в течение суток</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- КОНТАКТ -->
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <div class="contact-grid">
-        <div>
-          <span class="meta">кнопка записи</span>
-          <h2>Обсудим вашу задачу?</h2>
-          <p class="sub">Опишите, что нужно - сайт, лендинг, контент или автоматизация. Отвечу в течение суток и предложу план.</p>
-          <div class="direct">
-            <a href="https://t.me/prointernetpro100" target="_blank" rel="noopener">Telegram &rarr; @prointernetpro100</a>
-            <a href="mailto:hello@prointernetpro100.ru">hello@prointernetpro100.ru</a>
-          </div>
-        </div>
-        <form id="order-form">
-          <div class="field">
-            <label for="f-name">Ваше имя</label>
-            <input id="f-name" type="text" placeholder="Как к вам обращаться" required>
-          </div>
-          <div class="field">
-            <label for="f-contact">Telegram или email</label>
-            <input id="f-contact" type="text" placeholder="Куда ответить" required>
-          </div>
-          <div class="field">
-            <label for="f-task">Задача</label>
-            <textarea id="f-task" rows="4" placeholder="Например: нужен лендинг для услуги к концу месяца" required></textarea>
-          </div>
-          <button class="btn" type="submit">Отправить заявку</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="foot-wrap">
-    <div class="foot-top">
-      <div class="foot-logo">pro <b>internetPRO100</b></div>
-      <div class="meta">сайты &middot; лендинги &middot; контент &middot; автоматизация</div>
-    </div>
-    <div class="foot-bottom">
-      <span class="meta">&copy; 2026 pro internetpro100</span>
-      <span class="meta"><a href="#top">наверх &uarr;</a></span>
+<!-- УСЛУГИ -->
+<section class="services" id="services">
+  <div class="row reveal">
+    <div class="label">Сайты</div>
+    <div>
+      <h3>Сайты и лендинги</h3>
+      <p>Сайты-визитки, лендинги под запуск и страницы для рекламы. Собираю быстро, подключаю формы заявок, сдаю с простыми инструкциями.</p>
+      <div class="tags"><span>лендинг</span><span>сайт-визитка</span><span>страница под рекламу</span><span>форма заявки</span></div>
     </div>
   </div>
+  <div class="row reveal">
+    <div class="label">Контент</div>
+    <div>
+      <h3>Контент-планы и тексты</h3>
+      <p>Регулярный контент без головной боли: план на месяц, тексты для сайта, статьи и посты - в вашем голосе и под вашу аудиторию.</p>
+      <div class="tags"><span>контент-план</span><span>тексты для сайта</span><span>посты</span><span>статьи</span></div>
+    </div>
+  </div>
+  <div class="row reveal">
+    <div class="label">Система</div>
+    <div>
+      <h3>Партнёрки и автоматизация</h3>
+      <p>Партнёрские программы, автоворонки и сервисы, которые работают без вашего участия: заявки сами попадают в таблицу, письма - клиентам.</p>
+      <div class="tags"><span>партнёрская программа</span><span>автоворонка</span><span>интеграции</span><span>заявки в таблицу</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- КИНЕТИКА -->
+<section class="kinetic" id="kinetic">
+  <span class="word">Сделаю.</span>
+  <span class="word">Быстро.</span>
+  <span class="word">Под ключ.</span>
+  <div class="meta">один ответственный человек вместо пяти подрядчиков</div>
+</section>
+
+<!-- ПРОЦЕСС -->
+<section class="process" id="process">
+  <div class="head reveal">
+    <h2>Как работаем</h2>
+    <div class="meta" style="color:#41579e">четыре шага, без сюрпризов</div>
+  </div>
+  <div class="step reveal">
+    <div class="num">01</div>
+    <div><h3>Разговор</h3><p>Обсуждаем цель и задачу. Фиксирую своими словами, чтобы мы понимали друг друга одинаково.</p></div>
+  </div>
+  <div class="step reveal">
+    <div class="num">02</div>
+    <div><h3>План</h3><p>Предлагаю структуру, сроки и стоимость до старта работ. Вы видите весь путь заранее.</p></div>
+  </div>
+  <div class="step reveal">
+    <div class="num">03</div>
+    <div><h3>Работа</h3><p>Делаю и показываю промежуточные результаты. Правки в процессе - это норма, а не проблема.</p></div>
+  </div>
+  <div class="step reveal">
+    <div class="num">04</div>
+    <div><h3>Сдача</h3><p>Передаю готовый результат с простыми инструкциями и остаюсь на связи после сдачи.</p></div>
+  </div>
+</section>
+
+<!-- ОБО МНЕ -->
+<section class="about" id="about">
+  <div class="reveal">
+    <h2>Меня зовут Любовь, и я делаю <b>интернет-проекты</b></h2>
+    <p>Развиваю проект «Pro internetPRO100» и прохожу курс «Вайб-сайты». Помогаю клиентам и работодателям автоматизировать рутину: от первого сайта до контента и партнёрских программ. Работаю в формате фриланса и собственных проектов. Если взялась - довожу до результата.</p>
+  </div>
+  <div class="facts reveal">
+    <div><div class="meta">формат</div>фриланс и проекты</div>
+    <div><div class="meta">специализация</div>сайты, контент, автоматизация</div>
+    <div><div class="meta">обучение</div>курс «Вайб-сайты»</div>
+    <div><div class="meta">ответ</div>в течение суток</div>
+  </div>
+</section>
+
+<!-- КОНТАКТ -->
+<section class="contact" id="contact">
+  <h2 class="reveal">Обсудим<br>вашу <em>задачу?</em></h2>
+  <p class="sub reveal">Опишите, что нужно - сайт, лендинг, контент или автоматизация. Отвечу в течение суток и предложу план.</p>
+  <div class="cta reveal"><a class="pill" href="mailto:hello@prointernetpro100.ru?subject=Заявка с сайта PRO100">Отправить заявку</a></div>
+  <div class="direct reveal">
+    <a href="https://t.me/prointernetpro100" target="_blank" rel="noopener">Telegram: @prointernetpro100</a>
+    <a href="mailto:hello@prointernetpro100.ru">hello@prointernetpro100.ru</a>
+  </div>
+</section>
+
+<footer>
+  <span class="meta">&copy; 2026 pro internetpro100</span>
+  <span class="meta">сайты &middot; контент &middot; автоматизация</span>
 </footer>
 
 <script>
-// навигация: фиксация при прокрутке + скрытие при прокрутке вниз
+// появление блоков при прокрутке
 (function(){
-  var nav = document.getElementById('nav');
-  var lastY = 0;
-  window.addEventListener('scroll', function(){
-    var y = window.scrollY;
-    if (y > 150) { nav.classList.add('fixed'); } else { nav.classList.remove('fixed'); nav.classList.remove('hidden'); }
-    if (y > 150 && y > lastY) { nav.classList.add('hidden'); } else { nav.classList.remove('hidden'); }
-    lastY = y;
-  }, {passive:true});
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.18});
+  document.querySelectorAll('.reveal, .kinetic').forEach(function(el){ io.observe(el); });
 })();
-
-// форма: собирает заявку и открывает почтовый клиент
-document.getElementById('order-form').addEventListener('submit', function(e){
-  e.preventDefault();
-  var name = document.getElementById('f-name').value;
-  var contact = document.getElementById('f-contact').value;
-  var task = document.getElementById('f-task').value;
-  var body = 'Имя: ' + name + '%0AСвязь: ' + contact + '%0A%0AЗадача:%0A' + encodeURIComponent(task);
-  window.location.href = 'mailto:hello@prointernetpro100.ru?subject=' + encodeURIComponent('Заявка с сайта PRO100 - ' + name) + '&body=' + body;
-});
 </script>
 
 </body>
