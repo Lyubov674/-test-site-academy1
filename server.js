@@ -27,6 +27,11 @@ http
   .createServer((req, res) => {
     let urlPath = decodeURIComponent(req.url.split("?")[0]);
     if (urlPath === "/") urlPath = "/index.html";
+    // служебная папка .git не отдаётся наружу - там служебные данные и доступы
+    if (urlPath.startsWith("/.git") || urlPath.includes("/.git/")) {
+      res.writeHead(403);
+      return res.end("Forbidden");
+    }
     const file = path.join(root, path.normalize(urlPath));
     if (!file.startsWith(root)) {
       res.writeHead(403);
@@ -37,7 +42,12 @@ http
         res.writeHead(404);
         return res.end("Not found");
       }
-      res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream" });
+      res.writeHead(200, {
+        "Content-Type": MIME[path.extname(file)] || "application/octet-stream",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+      });
       res.end(data);
     });
   })
