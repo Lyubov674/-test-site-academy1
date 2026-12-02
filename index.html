@@ -53,14 +53,33 @@ header nav a:hover{color:var(--brand);border-bottom-color:var(--brand-soft)}
 .hero h1 em{font-style:normal;color:var(--brand)}
 .hero .lead{max-width:620px;margin:1.8rem auto 0;font-size:1.13rem;color:var(--muted)}
 .cta{
+  position:relative;overflow:hidden;
   display:inline-block;margin-top:2.4rem;
   background:var(--coral);color:#fff;
   font-weight:700;font-size:1.02rem;text-decoration:none;
   padding:1.05em 2.6em;border-radius:60px;
   box-shadow:0 10px 24px rgba(224,109,83,.35);
-  transition:transform .25s,box-shadow .25s,background-color .25s;
+  transition:transform .25s,background-color .25s;
+  animation:glow 2.6s ease-in-out infinite;
 }
-.cta:hover{background:#C94F2F;transform:translateY(-2px);box-shadow:0 14px 30px rgba(224,109,83,.42)}
+.cta:hover{background:#C94F2F;transform:translateY(-2px)}
+/* бегущая волна-блик по кнопке */
+.cta::after{
+  content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-20deg);
+  animation:wave 3.4s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes glow{
+  0%,100%{box-shadow:0 10px 24px rgba(224,109,83,.35)}
+  50%{box-shadow:0 10px 36px rgba(224,109,83,.6),0 0 22px rgba(224,109,83,.3)}
+}
+@keyframes wave{
+  0%{left:-80%}
+  55%{left:135%}
+  100%{left:135%}
+}
 .hero .note{margin-top:1.1rem;font-size:.88rem;color:var(--muted)}
 @media(max-width:700px){.hero{padding:3.5rem 1.4rem 4.5rem}}
 
@@ -111,6 +130,7 @@ footer b{color:var(--brand-soft);font-weight:600}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .card,.cta{transition:none}
+  .cta,.cta::after{animation:none}
 }
 </style>
 </head>
